@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 - Agro Forte, Futuro Sustentável</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --secondary: #8d6e63;
+            --background: #f1f8e9;
+            --text: #37474f;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1b5e20);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Estilos do Jogo */
+        .game-container {
+            text-align: center;
+            background: #e8f5e9;
+            border: 2px dashed var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .status-panel {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .moisture-bar-container {
+            background-color: #ddd;
+            border-radius: 20px;
+            height: 30px;
+            width: 100%;
+            margin: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .moisture-bar {
+            background-color: #2196f3;
+            height: 100%;
+            width: 50%;
+            transition: width 0.2s ease;
+        }
+
+        .ideal-zone {
+            position: absolute;
+            left: 40%;
+            width: 20%;
+            height: 100%;
+            background-color: rgba(76, 175, 80, 0.4);
+            border-left: 2px dashed green;
+            border-right: 2px dashed green;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-water { background-color: #2196f3; }
+        .btn-water:hover { background-color: #64b5f6; }
+        .btn-water.active { background-color: #0d47a1; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+
+        /* Estilos do Quiz */
+        .quiz-step {
+            display: none;
+        }
+
+        .quiz-step.active {
+            display: block;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .option-btn {
+            background-color: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background-color: #e8f5e9;
+            border-color: var(--primary-light);
+        }
+
+        footer {
+            background-color: #37474f;
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Agrinho 2026</h1>
+        <p>"Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente"</p>
+    </header>
+
+    <main>
+        <section id="contexto">
+            <h2>O Desafio da Água: Produzir sem Desperdiçar</h2>
+            <p>Para termos um <span class="highlight">Agro Forte</span>, precisamos produzir alimentos para uma população que não para de crescer. Porém, para garantir um <span class="highlight">Futuro Sustentável</span>, não podemos esgotar o nosso bem mais precioso: a água.</p>
+            <br>
+            <h3>O Problema Real</h3>
+            <p>Atualmente, um dos maiores problemas no campo é a <strong>irrigação por adivinhação</strong>. Muitos produtores, por falta de dados precisos, ligam os sistemas de irrigação por tempo demais ou em momentos errados. Isso gera duas consequências graves:</p>
+            <ul>
+                <li><strong>Desperdiço de Água e Energia:</strong> Gastar recursos vitais que poderiam ser preservados.</li>
+                <li><strong>Prejuízo ao Solo e à Planta:</strong> O solo encharcado retira o oxigênio das raízes, além de lavar os nutrientes da terra (lixiviação), enfraquecendo a plantação.</li>
+            </ul>
+            <br>
+            <h3>A Solução Inovadora: Irrigação Conectada IoT</h3>
+            <p>A solução real e inteligente está na tecnologia de precisão. Utilizando <span class="highlight">Sensores de Umidade Inteligentes (Internet das Coisas - IoT)</span> instalados no solo, o agricultor sabe exatamente a porcentagem de água na terra em tempo real. O sistema calcula a evapotranspiração do dia e só irriga quando a planta entra na sua "zona de estresse hídrico", aplicando apenas os milímetros necessários. Isso gera equilíbrio perfeito: produção máxima com consumo mínimo!</p>
+        </section>
+
+        <section id="jogo">
+            <h2>Simulador IoT: Desafio da Irrigação Inteligente</h2>
+            <p style="margin-bottom: 1rem;"><strong>Como jogar:</strong> O sol e o crescimento das plantas estão secando o solo. Use o botão <strong>"Ligar/Desligar Irrigação"</strong> para manter o nível de umidade estritamente dentro da <strong>Zona Ideal (entre 40% e 60%)</strong>. Se ficar muito seco ou encharcado, você perde pontos!</p>
+            
+            <div class="game-container">
+                <div class="status-panel">
+                    <div>Tempo Restante: <span id="game-time">30</span>s</div>
+                    <div>Pontuação: <span id="game-score">100</span></div>
+                    <div>Clima: <span id="game-weather">Ensolarado ☀️</span></div>
+                </div>
+
+                <div class="moisture-bar-container">
+                    <div class="ideal-zone">ZONA IDEAL</div>
+                    <div id="moisture-bar" class="moisture-bar"></div>
+                </div>
+
+                <div style="font-size: 1.2rem; margin-bottom: 1rem;">
+                    Umidade Atual do Solo: <span id="moisture-text" class="highlight">50%</span>
+                </div>
+
+                <button id="btn-start" class="btn" onclick="startGame()">Iniciar Simulação</button>
+                <button id="btn-water" class="btn btn-water" onclick="toggleWater()" style="display:none;">Ligar Irrigação 💧</button>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2>Quiz Interativo Agrinho 2026</h2>
+            <p style="margin-bottom: 1rem;">Teste seus conhecimentos sobre o equilíbrio entre a produção agrícola e a conservação ambiental.</p>
+
+            <div id="quiz-container">
+                <div class="quiz-step active" id="q1">
+                    <h3>1. Qual é o principal objetivo do tema do Agrinho 2026?</h3>
+                    <div class="options-container">
+                        <button class="option-btn" onclick="checkQuiz(1, false)">A) Aumentar a produção ignorando os impactos na natureza.</button>
+                        <button class="option-btn" onclick="checkQuiz(1, true)">B) Encontrar o equilíbrio perfeito entre produzir alimentos e proteger o meio ambiente.</button>
+                        <button class="option-btn" onclick="checkQuiz(1, false)">C) Parar totalmente a produção agrícola para salvar as florestas.</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="q2">
+                    <h3>2. De que forma os sensores IoT (Internet das Coisas) ajudam na sustentabilidade do campo?</h3>
+                    <div class="options-container">
+                        <button class="option-btn" onclick="checkQuiz(2, true)">A) Monitorando o solo em tempo real para evitar o desperdício de água.</button>
+                        <button class="option-btn" onclick="checkQuiz(2, false)">B) Substituindo completamente o trabalho dos agricultores humanos.</button>
+                        <button class="option-btn" onclick="checkQuiz(2, false)">C) Alterando o clima para fazer chover sempre que necessário.</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="q3">
+                    <h3>3. O que acontece com a planta e o solo se houver excesso de irrigação (encharcamento)?</h3>
+                    <div class="options-container">
+                        <button class="option-btn" onclick="checkQuiz(3, false)">A) As plantas crescem duas vezes mais rápido e com mais nutrientes.</button>
+                        <button class="option-btn" onclick="checkQuiz(3, false)">B) O solo fica protegido contra qualquer tipo de erosão.</button>
+                        <button class="option-btn" onclick="checkQuiz(3, true)">A) O solo perde oxigênio, as raízes podem apodrecer e nutrientes são lavados.</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="q4">
+                    <h3>4. Qual das alternativas abaixo representa uma prática de "Agro Forte e Sustentável"?</h3>
+                    <div class="options-container">
+                        <button class="option-btn" onclick="checkQuiz(4, false)">A) Uso intensivo de água sem monitoramento ou controle.</button>
+                        <button class="option-btn" onclick="checkQuiz(4, true)">B) Rotação de culturas, plantio direto e tecnologia de precisão.</button>
+                        <button class="option-btn" onclick="checkQuiz(4, false)">C) Desmatamento de novas áreas para expansão rápida do plantio.</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="q5">
+                    <h3>5. Quem sai ganhando quando há equilíbrio entre produção e meio ambiente?</h3>
+                    <div class="options-container">
+                        <button class="option-btn" onclick="checkQuiz(5, false)">A) Apenas os grandes empresários do setor tecnológico.</button>
+                        <button class="option-btn" onclick="checkQuiz(5, false)">B) Somente os animais das florestas nativas próximas.</button>
+                        <button class="option-btn" onclick="checkQuiz(5, true)">C) Toda a sociedade: o produtor economiza recursos e o planeta é preservado.</button>
+                    </div>
+                </div>
+
+                <div class="quiz-step" id="quiz-result">
+                    <h3>Resultado do Quiz</h3>
+                    <p style="font-size: 1.3rem; margin: 1rem 0;" id="quiz-score-text"></p>
+                    <button class="btn" onclick="restartQuiz()">Refazer Quiz</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Web Agrinho 2026 - Consciência Ambiental e Tecnologia no Campo.</p>
+    </footer>
+
+    <script>
+        // ================= LOGICA DO JOGO =================
+        let moisture = 50;
+        let score = 100;
+        let timeLeft = 30;
+        let isWatering = false;
+        let gameInterval = null;
+        let weatherRate = 1.2; // Taxa de evaporação por segundo
+
+        const moistureBar = document.getElementById('moisture-bar');
+        const moistureText = document.getElementById('moisture-text');
+        const scoreText = document.getElementById('game-score');
+        const timeText = document.getElementById('game-time');
+        const weatherText = document.getElementById('game-weather');
+        const btnStart = document.getElementById('btn-start');
+        const btnWater = document.getElementById('btn-water');
+
+        function startGame() {
+            // Inicialização de variáveis
+            moisture = 50;
+            score = 100;
+            timeLeft = 30;
+            isWatering = false;
+            btnWater.classList.remove('active');
+            btnWater.innerText = "Ligar Irrigação 💧";
+            
+            btnStart.style.display = 'none';
+            btnWater.style.display = 'inline-block';
+            
+            // Loop do jogo a cada 100ms
+            gameInterval = setInterval(() => {
+                // Diminuição natural de umidade (evaporação pelo sol/planta)
+                moisture -= (weatherRate / 10);
+                
+                // Se a irrigação estiver ligada, a umidade sobe rápido
+                if (isWatering) {
+                    moisture += 0.4;
+                }
+
+                // Limitar umidade entre 0 e 100
+                moisture = Math.max(0, Math.min(100, moisture));
+
+                // Atualizar interface gráfica
+                moistureBar.style.width = moisture + '%';
+                moistureText.innerText = Math.round(moisture) + '%';
+
+                // Checar se está fora da zona ideal (40% - 60%)
+                if (moisture < 40 || moisture > 60) {
+                    score -= 1; // Perde pontos por erro de manejo hídrico
+                    moistureText.style.color = '#d32f2f';
+                } else {
+                    moistureText.style.color = 'var(--primary)';
+                }
+                scoreText.innerText = score;
+
+                // Eventos climáticos aleatórios rápidos para simular realidade
+                if (Math.random() < 0.02) {
+                    changeWeather();
+                }
+
+            }, 100);
+
+            // Contador de segundos
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timeText.innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function toggleWater() {
+            isWatering = !isWatering;
+            if (isWatering) {
+                btnWater.classList.add('active');
+                btnWater.innerText = "Desligar Irrigação 🛑";
+            } else {
+                btnWater.classList.remove('active');
+                btnWater.innerText = "Ligar Irrigação 💧";
+            }
+        }
+
+        function changeWeather() {
+            const weathers = [
+                { name: "Ensolarado ☀️", rate: 1.5 },
+                { name: "Nublado ☁️", rate: 0.8 },
+                { name: "Vento Forte 💨", rate: 1.8 }
+            ];
+            const randomWeather = weathers[Math.floor(Math.random() * weathers.length)];
+            weatherText.innerText = randomWeather.name;
+            weatherRate = randomWeather.rate;
+        }
+
+        function endGame() {
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            btnStart.style.display = 'inline-block';
+            btnWater.style.display = 'none';
+            btnStart.innerText = "Simular Novamente";
+            
+            if (score > 70) {
+                alert(`Parabéns! Sua pontuação final foi ${score}. Você usou a tecnologia IoT com maestria e manteve o equilíbrio ideal sustentável!`);
+            } else {
+                alert(`Fim de simulação. Sua pontuação foi ${score}. Fique atento: faltou precisão na irrigação, o que prejudicou os recursos ou o solo.`);
+            }
+        }
+
+        // ================= LOGICA DO QUIZ =================
+        let currentQuestion = 1;
+        let correctAnswersCount = 0;
+
+        function checkQuiz(questionNum, isCorrect) {
+            if (isCorrect) {
+                correctAnswersCount++;
+            }
+
+            // Esconde a atual
+            document.getElementById(`q${questionNum}`).classList.remove('active');
+            
+            currentQuestion++;
+            
+            if (currentQuestion <= 5) {
+                // Mostra a próxima
+                document.getElementById(`q${currentQuestion}`).classList.add('active');
+            } else {
+                // Mostra resultado final
+                document.getElementById('quiz-result').classList.add('active');
+                document.getElementById('quiz-score-text').innerText = `Você acertou ${correctAnswersCount} de 5 perguntas!`;
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('quiz-result').classList.remove('active');
+            currentQuestion = 1;
+            correctAnswersCount = 0;
+            document.getElementById('q1').classList.add('active');
+        }
+    </script>
+</body>
+</html>
